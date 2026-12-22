@@ -2,20 +2,41 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>MoviWeb App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111318">
+    <title>{% block title %}Frame — your movie library{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    <header class="site-header{% if request.endpoint == 'index' %} site-header-home{% endif %}">
+        {% if request.endpoint == 'index' %}
+        <a class="home-nav-label" href="#collections">YOUR LIBRARY <span>—</span> COLLECTIONS</a>
+        <a class="brand" href="{{ url_for('index') }}" aria-label="Frame home">
+            <span class="brand-mark" aria-hidden="true">F</span>
+            <span>frame<span class="brand-period">.</span></span>
+        </a>
+        <a class="home-header-action" href="#new-collection">Create collection <span aria-hidden="true">↗</span></a>
+        {% else %}
+        <a class="brand" href="{{ url_for('index') }}" aria-label="Frame home">
+            <span class="brand-mark" aria-hidden="true">F</span>
+            <span>frame<span class="brand-period">.</span></span>
+        </a>
+        <span class="header-caption">A personal movie library</span>
+        {% endif %}
+    </header>
 
-<header>
-    <h1>MoviWeb App</h1>
-        <p class="subtitle">Welcome to the movie library</p>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
 
-</header>
+    {% block scripts %}{% endblock %}
 
-<main class="container">
-    {% block content %}{% endblock %}
-</main>
-
+    <footer class="site-footer">
+        <span>Made for people who love a good story.</span>
+        <span>FRAME <span class="footer-dot">•</span> YOUR FILM COLLECTION</span>
+    </footer>
 </body>
 </html>

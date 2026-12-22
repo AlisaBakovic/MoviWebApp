@@ -1,26 +1,10 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>All Users</title>
-</head>
-<body>
-
-<h1>All Users</h1>
-
-<form method="POST" action="/users">
-    <input type="text" name="name" placeholder="Enter user name" required>
-    <button type="submit">Add User</button>
-</form>
-
-<ul>
-    {% for user in users %}
-        <li>
-            <a href="/users/{{ user.id }}/movies">{{ user.name }} </a>
-        </li>
-    {% else %}
-        <li>No users yet.</li>
-    {% endfor %}
-</ul>
-
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}All collections — Frame{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('index') }}"><span aria-hidden="true">←</span> Home</a>
+<section class="section-heading"><div><p class="eyebrow">YOUR PEOPLE</p><h2>Movie collections</h2></div><span class="count-pill">{{ users|length }} {{ 'collection' if users|length == 1 else 'collections' }}</span></section>
+<form method="POST" action="{{ url_for('create_users') }}" class="create-form"><label class="sr-only" for="user-name">Your name</label><input id="user-name" type="text" name="name" placeholder="Name a collection…" required><button type="submit" class="button button-primary"><span aria-hidden="true">＋</span> Create collection</button></form>
+{% if users %}
+<ul class="collection-grid">{% for user in users %}<li class="collection-card"><a class="collection-link" href="{{ url_for('user_movies', user_id=user.id) }}"><span class="collection-icon" aria-hidden="true">▰</span><span class="collection-copy"><span class="collection-kicker">PERSONAL LIBRARY</span><strong>{{ user.name }}</strong><span class="collection-cta">Explore collection <span aria-hidden="true">↗</span></span></span><span class="card-arrow" aria-hidden="true">↗</span></a></li>{% endfor %}</ul>
+{% else %}<div class="empty-state"><span class="empty-icon" aria-hidden="true">✳</span><div><h3>Your first collection starts here</h3><p>Create a collection above, then add the films you want to remember.</p></div></div>{% endif %}
+{% endblock %}

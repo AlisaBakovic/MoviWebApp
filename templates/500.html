@@ -1,11 +1,5 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Server Error</title>
-</head>
-<body>
-<h1>500 - Internal Server Error</h1>
-<p>Oops! Something went wrong on our server.</p>
-<a href="{{ url_for('index') }}">Back to Home</a>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Something went wrong — Frame{% endblock %}
+{% block content %}
+<section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> A SMALL INTERRUPTION</p><h1>We hit a<br><span>rough cut.</span></h1><p class="hero-description">Something went wrong while loading this page. Please head back and try again.</p><a class="back-link" href="{{ url_for('index') }}">← Back to collections</a></div></section>
+{% endblock %}

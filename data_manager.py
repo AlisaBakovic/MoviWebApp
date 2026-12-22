@@ -12,27 +12,58 @@ class DataManager:
         return User.query.all()
 
     def add_user(self, name):
+        clean_name = (name or "").strip()
+        if not clean_name:
+            return None
 
-        new_user = User(name=name)
+        new_user = User(name=clean_name)
 
         db.session.add(new_user)
         db.session.commit()
+        return new_user
+
+    def update_user_name(self, user_id, new_name):
+        user = db.session.get(User, user_id)
+        clean_name = (new_name or "").strip()
+
+        if not user or not clean_name:
+            return False
+
+        user.name = clean_name
+        db.session.commit()
+        return True
 
     def fetch_movie_info(self, name):
-        url = f"http://www.omdbapi.com/?t={name}&apikey={OMDB_API_KEY}"
-        response = requests.get(url)
-        if response.status_code == 200:
-            data = response.json()
-            if data.get("Response") == "True":
-                return {
-                    "name": data.get("Title"),
-                    "director": data.get("Director"),
-                    "year": int(data.get("Year")) if data.get("Year") else None,
-                    "poster_url": data.get("Poster")
-                }
+        clean_name = (name or "").strip()
+        if not clean_name or not OMDB_API_KEY:
             return None
 
+        try:
+            response = requests.get(
+                "https://www.omdbapi.com/",
+                params={"t": clean_name, "apikey": OMDB_API_KEY},
+                timeout=10,
+            )
+            response.raise_for_status()
+            data = response.json()
+        except requests.RequestException:
+            return None
 
+        if data.get("Response") != "True":
+            return None
+
+        raw_year = str(data.get("Year") or "")
+        year = int(raw_year[:4]) if raw_year[:4].isdigit() else None
+        if year is None:
+            return None
+
+        poster_url = data.get("Poster")
+        return {
+            "name": data.get("Title"),
+            "director": data.get("Director"),
+            "year": year,
+            "poster_url": poster_url if poster_url and poster_url != "N/A" else None,
+        }
 
     def add_movie(self, user_id, movie_name):
 
@@ -54,15 +85,19 @@ class DataManager:
 
     def update_movie_title(self, movie_id, new_name):
 
-        movie = Movie.query.get(movie_id)
+        movie = db.session.get(Movie, movie_id)
+        clean_name = (new_name or "").strip()
 
-        if movie:
-            movie.name = new_name
-            db.session.commit()
+        if not movie or not clean_name:
+            return False
+
+        movie.name = clean_name
+        db.session.commit()
+        return True
 
     def delete_movie(self, movie_id):
 
-        movie = Movie.query.get(movie_id)
+        movie = db.session.get(Movie, movie_id)
 
         if not movie:
             return False

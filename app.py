@@ -33,17 +33,23 @@ def create_users():
     return redirect("/")
 
 
+@app.route("/users/<int:user_id>/update", methods=["POST"])
+def update_user(user_id):
+    data_manager.update_user_name(user_id, request.form.get("name"))
+    return redirect("/")
+
+
 @app.route("/users/<int:user_id>/movies", methods=["GET"])
 def user_movies(user_id):
 
     try:
-        user = User.query.get(user_id)
+        user = db.session.get(User, user_id)
         if not user:
             return render_template("404.html"), 404
         movies = Movie.query.filter_by(user_id=user_id).all()
         return render_template("movies.html", user=user, movies=movies)
-    except Exception as e:
-        print("Eror fetching movies:", e)
+    except Exception:
+        app.logger.exception("Error fetching the user's movies")
         return render_template("500.html"), 500
 
 
@@ -79,4 +85,4 @@ def page_not_found(e):
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5001)
+    app.run(port=5001)

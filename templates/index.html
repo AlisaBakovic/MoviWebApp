@@ -1,22 +1,78 @@
 {% extends "base.html" %}
+{% block title %}Your movie library — Frame{% endblock %}
 
 {% block content %}
-<h1>All Users</h1>
+<section class="intro-hero">
+    <img class="intro-visual" src="{{ url_for('static', filename='film-atmosphere.png') }}" alt="" fetchpriority="high">
+    <div class="intro-content">
+        <p class="eyebrow">A PERSONAL FILM LIBRARY</p>
+        <h1>Stories worth<br>coming back to</h1>
+        <a class="intro-action" href="#collections">Explore collections <span aria-hidden="true">↓</span></a>
+    </div>
+</section>
 
-<form method="POST" action="{{ url_for('create_users') }}">
-    <input type="text" name="name" placeholder="Enter user name" required>
-    <button type="submit" class="user-btn" >Add User</button>
-</form>
+<section class="collections-section" id="collections" aria-labelledby="collections-title">
+    <div class="carousel-heading">
+        <div>
+            <p class="eyebrow">YOUR PEOPLE</p>
+            <h2 id="collections-title">Movie collections</h2>
+            <p class="carousel-hint">A place for every film you want to keep.</p>
+        </div>
+        {% if users|length > 1 %}
+        <div class="carousel-controls" aria-label="Collection carousel controls">
+            <button type="button" class="carousel-arrow" data-carousel-prev aria-label="Scroll collections left" disabled>←</button>
+            <button type="button" class="carousel-arrow" data-carousel-next aria-label="Scroll collections right">→</button>
+        </div>
+        {% endif %}
+    </div>
 
-<ul>
-    {% for user in users %}
-        <li>
-            <a href="{{ url_for('user_movies', user_id=user.id) }}" class="user-btn">
-    {{ user.name }}
-</a>
-        </li>
+    {% if users %}
+    <div class="carousel-viewport" data-collection-carousel tabindex="0" aria-label="Movie collections">
+        <ul class="collection-track">
+            {% for user in users %}
+            <li class="collection-card">
+                <a class="collection-cover-link" href="{{ url_for('user_movies', user_id=user.id) }}" aria-label="Open {{ user.name }}’s movie collection">
+                    <span class="collection-cover cover-{{ loop.index0 % 4 }}" aria-hidden="true">
+                        <span class="cover-topline"><span>FRAME</span><span>{{ '%02d'|format(loop.index) }}</span></span>
+                        <span class="cover-orbit orbit-a"></span><span class="cover-orbit orbit-b"></span>
+                        <span class="cover-initial">{{ user.name[:1]|upper }}</span>
+                        <span class="cover-caption">A PERSONAL FILM COLLECTION</span>
+                    </span>
+                </a>
+                <div class="collection-details">
+                    <span class="collection-kicker">PERSONAL COLLECTION</span>
+                    <div class="collection-title-row">
+                        <a class="collection-name" href="{{ url_for('user_movies', user_id=user.id) }}"><strong>{{ user.name }}</strong></a>
+                        <details class="collection-edit">
+                            <summary aria-label="Edit {{ user.name }} collection name" title="Edit collection name">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+                            </summary>
+                            <form method="POST" action="{{ url_for('update_user', user_id=user.id) }}" class="collection-edit-form">
+                                <label class="sr-only" for="collection-name-{{ user.id }}">New collection name</label>
+                                <input id="collection-name-{{ user.id }}" type="text" name="name" value="{{ user.name }}" maxlength="100" required>
+                                <button type="submit" class="button collection-save">Save</button>
+                            </form>
+                        </details>
+                    </div>
+                    <a class="collection-cta" href="{{ url_for('user_movies', user_id=user.id) }}">Open library <span aria-hidden="true">↗</span></a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
     {% else %}
-        <li>No users yet.</li>
-    {% endfor %}
-</ul>
+    <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">✳</span>
+        <div><h3>Your first collection starts here</h3><p>Create a collection below, then add the films you want to remember.</p></div>
+    </div>
+    {% endif %}
+
+    <form id="new-collection" method="POST" action="{{ url_for('create_users') }}" class="create-form">
+        <label class="sr-only" for="user-name">Your name</label>
+        <input id="user-name" type="text" name="name" placeholder="Name a collection…" required>
+        <button type="submit" class="button button-primary"><span aria-hidden="true">＋</span> Create collection</button>
+    </form>
+</section>
 {% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='homepage.js', v=3) }}" defer></script>{% endblock %}
