@@ -1,11 +1,23 @@
+import os
+
 from flask import Flask, render_template, request, redirect
 from data_manager import DataManager
 from models import db, Movie, User
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public/static", static_url_path="/static")
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///movieweb.db"
+database_url = os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL")
+if os.environ.get("VERCEL") and not database_url:
+    raise RuntimeError("Set DATABASE_URL or POSTGRES_URL to a persistent Postgres database on Vercel.")
+
+if database_url and database_url.startswith(("postgres://", "postgresql://")):
+    database_url = database_url.replace("postgres://", "postgresql+psycopg://", 1)
+    database_url = database_url.replace("postgresql://", "postgresql+psycopg://", 1)
+
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url or "sqlite:///movieweb.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+if database_url and database_url.startswith("postgresql+psycopg://"):
+    app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True, "pool_size": 1, "max_overflow": 0}
 
 db.init_app(app)
 data_manager = DataManager()
