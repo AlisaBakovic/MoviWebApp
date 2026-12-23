@@ -7,7 +7,7 @@
     <div class="intro-content">
         <p class="eyebrow">A PERSONAL FILM LIBRARY</p>
         <h1>Stories worth<br>coming back to</h1>
-        <a class="intro-action" href="#collections">Explore collections <span aria-hidden="true">↓</span></a>
+        <a class="intro-action" href="#collections">Explore collections <svg class="icon-arrow icon-arrow-down" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
     </div>
 </section>
 
@@ -20,8 +20,8 @@
         </div>
         {% if users|length > 1 %}
         <div class="carousel-controls" aria-label="Collection carousel controls">
-            <button type="button" class="carousel-arrow" data-carousel-prev aria-label="Scroll collections left" disabled>←</button>
-            <button type="button" class="carousel-arrow" data-carousel-next aria-label="Scroll collections right">→</button>
+            <button type="button" class="carousel-arrow" data-carousel-prev aria-label="Scroll collections left" disabled><svg class="icon-arrow icon-arrow-left" aria-hidden="true" viewBox="0 0 16 16"><path d="M13 8H3m4-4-4 4 4 4"/></svg></button>
+            <button type="button" class="carousel-arrow" data-carousel-next aria-label="Scroll collections right"><svg class="icon-arrow icon-arrow-right" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
         </div>
         {% endif %}
     </div>
@@ -54,7 +54,7 @@
                             </form>
                         </details>
                     </div>
-                    <a class="collection-cta" href="{{ url_for('user_movies', user_id=user.id) }}">Open library <span aria-hidden="true">↗</span></a>
+                    <a class="collection-cta" href="{{ url_for('user_movies', user_id=user.id) }}">Open library <svg class="icon-arrow icon-arrow-up-right" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
                 </div>
             </li>
             {% endfor %}
@@ -62,7 +62,7 @@
     </div>
     {% else %}
     <div class="empty-state">
-        <span class="empty-icon" aria-hidden="true">✳</span>
+        <span class="empty-icon" aria-hidden="true"><svg class="icon-arrow icon-arrow-up-right" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
         <div><h3>Your first collection starts here</h3><p>Create a collection below, then add the films you want to remember.</p></div>
     </div>
     {% endif %}

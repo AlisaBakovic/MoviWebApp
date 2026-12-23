@@ -1,5 +1,5 @@
 {% extends "base.html" %}
 {% block title %}Something went wrong — Frame{% endblock %}
 {% block content %}
-<section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> A SMALL INTERRUPTION</p><h1>We hit a<br><span>rough cut.</span></h1><p class="hero-description">Something went wrong while loading this page. Please head back and try again.</p><a class="back-link" href="{{ url_for('index') }}">← Back to collections</a></div></section>
+<section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> A SMALL INTERRUPTION</p><h1>We hit a<br><span>rough cut.</span></h1><p class="hero-description">Something went wrong while loading this page. Please head back and try again.</p><a class="back-link" href="{{ url_for('index') }}"><svg class="icon-arrow icon-arrow-left" aria-hidden="true" viewBox="0 0 16 16"><path d="M13 8H3m4-4-4 4 4 4"/></svg> Back to collections</a></div></section>
 {% endblock %}

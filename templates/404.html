@@ -1,5 +1,5 @@
 {% extends "base.html" %}
 {% block title %}Page not found — Frame{% endblock %}
 {% block content %}
-<section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> LOST IN THE EDIT</p><h1>That page<br><span>isn’t here.</span></h1><p class="hero-description">We couldn’t find the page you were looking for. Head back to your collections and keep the story going.</p><a class="back-link" href="{{ url_for('index') }}">← Back to collections</a></div></section>
+<section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> LOST IN THE EDIT</p><h1>That page<br><span>isn’t here.</span></h1><p class="hero-description">We couldn’t find the page you were looking for. Head back to your collections and keep the story going.</p><a class="back-link" href="{{ url_for('index') }}"><svg class="icon-arrow icon-arrow-left" aria-hidden="true" viewBox="0 0 16 16"><path d="M13 8H3m4-4-4 4 4 4"/></svg> Back to collections</a></div></section>
 {% endblock %}
