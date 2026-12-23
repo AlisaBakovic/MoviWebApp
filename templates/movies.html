@@ -14,12 +14,23 @@
 
 <section class="add-panel">
     <div class="add-panel-copy"><span class="add-icon" aria-hidden="true">＋</span><div><h2>Add a film</h2><p>Search by title to add it to this collection.</p></div></div>
-    <form method="POST" action="{{ url_for('add_movie', user_id=user.id) }}" class="add-movie-form">
+    <form method="POST" action="{{ url_for('add_movie', user_id=user.id) }}" class="add-movie-form" data-omdb-search>
         <label class="sr-only" for="movie-name">Movie title</label>
         <input id="movie-name" type="text" name="name" placeholder="Enter a movie title…" required>
         <button type="submit" class="button button-primary">Find film <span aria-hidden="true">↗</span></button>
     </form>
 </section>
+
+<dialog class="api-notice" data-api-notice aria-labelledby="api-notice-title">
+    <p class="eyebrow">PORTFOLIO PROJECT</p>
+    <h2 id="api-notice-title">A note about film search</h2>
+    <p>Film searches are powered by the OMDb API. When configured, the API key is securely stored on the server and never exposed to the browser.</p>
+    <p>Film search availability depends on the OMDb credentials configured for this deployment.</p>
+    <div class="api-notice-actions">
+        <button class="button button-small" type="button" data-api-notice-close>Go back</button>
+        <button class="button button-small button-primary" type="button" data-api-notice-continue>Continue search <span aria-hidden="true">↗</span></button>
+    </div>
+</dialog>
 
 <section class="section-heading movie-section-heading">
     <div><p class="eyebrow">THE WATCHLIST, THE REWATCHLIST</p><h2>Saved films</h2></div>
@@ -57,3 +68,5 @@
 </div>
 {% endif %}
 {% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='movie-search.js') }}" defer></script>{% endblock %}
